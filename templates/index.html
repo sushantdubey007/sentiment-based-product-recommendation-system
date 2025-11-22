@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Product Recommender</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Simple styling via CDN-free minimal CSS -->
+    <style>
+      body{ font-family: Arial, sans-serif; padding: 2rem; background:#f7f7f7 }
+      .card{ background:#fff; padding:1.5rem; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.08); max-width:520px; margin:1rem auto }
+      input[type="text"]{ width:100%; padding:0.6rem; margin-top:0.5rem; margin-bottom:0.8rem; border-radius:6px; border:1px solid #ccc; }
+      button{ padding:0.6rem 1rem; border-radius:6px; border:none; cursor:pointer; background:#2b7cff; color:white; font-weight:600 }
+      .flash{ color:#b30000; margin-bottom:0.8rem }
+      .hint{ font-size:0.9rem; color:#555 }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Product Recommender</h2>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash">
+            {% for category, msg in messages %}
+              <div>{{ msg }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      <form method="post" action="{{ url_for('index') }}">
+        <label for="username">Enter username:</label>
+        <input id="username" name="username" type="text" placeholder="e.g. alice123" required />
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="submit">Get 5 Recommendations</button>
+        </div>
+      </form>
+      <p class="hint">This will fetch top 5 products for the username using the recommender backend.</p>
+    </div>
+  </body>
+</html>

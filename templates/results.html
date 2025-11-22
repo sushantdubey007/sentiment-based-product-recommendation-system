@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Recommendations for {{ username }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body{ font-family: Arial, sans-serif; padding:2rem; background:#f7f7f7 }
+      .card{ background:#fff; padding:1.5rem; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.08); max-width:700px; margin:1rem auto }
+      .list{ margin-top:1rem; }
+      .item{ padding:0.6rem; border-bottom:1px solid #eee }
+      a.button{ display:inline-block; margin-top:1rem; padding:0.5rem 0.9rem; border-radius:6px; background:#2b7cff; color:#fff; text-decoration:none }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Top 5 Recommendations for "{{ username }}"</h2>
+
+      {% if recommendations %}
+        <div class="list">
+          {% for item in recommendations %}
+            <div class="item">{{ loop.index }}. {{ item }}</div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p>No recommendations available for this username.</p>
+      {% endif %}
+
+      <a class="button" href="{{ url_for('index') }}">Try another username</a>
+    </div>
+  </body>
+</html>
